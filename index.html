@@ -1,0 +1,1115 @@
+<!doctype html>
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Edyon Technologies</title>
+<meta name="claude:search" content="Single-page website for Edyon Technologies, an independent reseller of LinkedIn Premium, LinkedIn Sales Navigator, B2B lead generation and digital growth services. Off-white and deep-blue design with 3D elements. Visitors browse plans with prices, pay by Binance or bKash/Nagad, and contact the team on WhatsApp, email or Facebook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+  :root {
+    /* Layout: sticky nav, 3D hero, service cards, product plan cards, payment, reviews, map, contact. Single light theme. */
+    --paper: #f5f3ee;
+    --card: #ffffff;
+    --ink: #0b1d3a;
+    --muted: #33425c;
+    --blue: #0a2c60;
+    --blue-2: #1d4f9c;
+    --sky: #9cc7ff;
+    --line: rgba(11, 29, 58, 0.12);
+    --shadow: 0 24px 50px -18px rgba(10, 44, 96, 0.35);
+    --display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+    --body: "Inter", "Helvetica Neue", Arial, sans-serif;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    height: env(safe-area-inset-top, 0px);
+    z-index: 10;
+    background: var(--paper);
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--blue-2); outline-offset: 3px; border-radius: 4px; }
+  .wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  h1, h2, h3 { font-family: var(--display); line-height: 1.15; text-wrap: balance; margin: 0; }
+  h1 { font-size: clamp(2.1rem, 5.2vw, 3.9rem); letter-spacing: -0.02em; }
+  h2 { font-size: clamp(1.6rem, 3.4vw, 2.3rem); letter-spacing: -0.01em; }
+  h3 { font-size: 1.15rem; }
+  p { margin: 0; }
+  .eyebrow {
+    font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue-2);
+  }
+  .muted { color: var(--muted); }
+  section { padding-block: 72px; }
+  .section-head { display: grid; gap: 10px; margin-bottom: 36px; max-width: 640px; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 12px 20px; border-radius: 10px; border: 1px solid transparent;
+    font: 600 15px/1 var(--body); text-decoration: none; cursor: pointer;
+    transition: transform .15s ease, background .15s ease, border-color .15s ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-blue { background: var(--blue); color: #ffffff; }
+  .btn-blue:hover { background: var(--blue-2); }
+  .btn-ghost { border-color: var(--line); color: var(--ink); background: var(--card); }
+  .btn-ghost:hover { border-color: var(--blue-2); }
+  .btn-small { padding: 9px 14px; font-size: 14px; }
+
+  /* Nav */
+  .nav {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 5;
+    background: rgba(245, 243, 238, 0.9);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--display); font-weight: 700; letter-spacing: 0.04em; }
+  .brand img { width: 40px; height: 40px; border-radius: 50%; flex: none; filter: drop-shadow(0 8px 12px rgba(10, 44, 96, 0.35)); transition: transform .2s ease-out; }
+  .nav-links { display: flex; gap: 22px; font-size: 14px; color: var(--muted); }
+  .nav-links a { text-decoration: none; }
+  .nav-links a:hover { color: var(--ink); }
+  @media (max-width: 720px) { .nav-links { display: none; } }
+  .nav-tools { display: flex; align-items: center; gap: 10px; }
+  .icon-btn { width: 40px; height: 40px; border-radius: 50%; border: 0; background: #eceef8; color: #1b2b44; display: grid; place-items: center; cursor: pointer; flex: none; }
+  .icon-btn:hover { background: #dfe3f2; }
+  .clock { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: #1b2b44; white-space: nowrap; font-variant-numeric: tabular-nums; padding: 9px 14px; border-radius: 999px; background: #eceef8; }
+  .clock .dot { color: #6d4fd6; font-weight: 700; }
+  .nav-search-wrap { padding-block: 10px; }
+  .nav-search input { width: 100%; font: 15px var(--body); color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 10px 16px; }
+
+  /* Hero */
+  .hero { position: relative; overflow: hidden; padding-block: 56px 80px; isolation: isolate; }
+  #scene {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    z-index: -1; pointer-events: none;
+    opacity: 0.6;
+    -webkit-mask-image: linear-gradient(to right, transparent 35%, #000 75%);
+    mask-image: linear-gradient(to right, transparent 35%, #000 75%);
+  }
+  .hero-grid { display: grid; gap: 28px; align-items: center; min-height: 460px; perspective: 1100px; }
+  .hero-copy { display: grid; gap: 20px; max-width: 620px; }
+  .hero-copy p.lead { font-size: 1.08rem; color: var(--muted); max-width: 540px; }
+  .tagline { color: var(--blue-2); font-family: var(--display); font-weight: 500; letter-spacing: 0.04em; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+  @media (min-width: 900px) { .hero-grid { grid-template-columns: 1.1fr 0.9fr; } }
+  .hero-stage { justify-self: center; width: min(340px, 72vw); perspective: 900px; position: relative; transform-style: preserve-3d; }
+  .hero-logo { display: block; width: 100%; height: auto; filter: drop-shadow(0 26px 34px rgba(10, 44, 96, 0.35)); }
+  .hero-logo.tilt { transition: transform .25s ease-out; animation: float 6s ease-in-out infinite; }
+  .hero-chip-float {
+    position: absolute; right: -6%; bottom: 2%; width: 40%; z-index: 2;
+    filter: drop-shadow(0 22px 26px rgba(10, 44, 96, 0.3));
+    transform: translateZ(60px);
+    animation: float2 5s ease-in-out infinite;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip {
+    background: var(--blue); color: #ffffff; font-size: 13px; font-weight: 600; letter-spacing: 0.04em;
+    padding: 9px 16px; border-radius: 999px; box-shadow: 0 12px 24px -10px rgba(10, 44, 96, 0.55);
+  }
+  .chip.light { background: var(--card); color: var(--ink); border: 1px solid var(--line); box-shadow: 0 10px 22px -12px rgba(10, 44, 96, 0.35); }
+  .visit-wrap {
+    display: inline-flex; align-items: center; gap: 8px; width: fit-content;
+    font-size: 14px; color: var(--ink); border: 1px solid var(--line); border-radius: 999px;
+    padding: 7px 14px; background: var(--card); font-variant-numeric: tabular-nums;
+  }
+  .visit-wrap strong { font-weight: 600; }
+  .visit-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.18); }
+  @keyframes float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -12px; } }
+  @keyframes float2 { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
+
+  /* Services */
+  .services { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); perspective: 1000px; }
+  .card {
+    background: var(--card);
+    box-shadow: 0 18px 36px -22px rgba(10, 44, 96, 0.45);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 24px;
+    display: grid; gap: 10px; align-content: start;
+    min-width: 0;
+    transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+    will-change: transform;
+  }
+  .card:hover { border-color: rgba(29, 79, 156, 0.4); box-shadow: 0 30px 60px -24px rgba(10, 44, 96, 0.5); }
+  .icon-dot {
+    width: 48px; height: 48px; border-radius: 14px;
+    background: var(--blue); color: #ffffff;
+    display: grid; place-items: center; font-family: var(--display); font-weight: 700; font-size: 13px;
+    box-shadow: 0 14px 22px -10px rgba(10, 44, 96, 0.6);
+  }
+  .icon-dot.icon-img { padding: 0; background: none; overflow: hidden; box-shadow: none; }
+  .icon-img img { width: 100%; height: 100%; object-fit: cover; border-radius: 14px; }
+  .card h3 { font-weight: 700; letter-spacing: -0.01em; }
+  .card p { color: var(--muted); font-size: 14px; }
+  .pillars { margin-top: 18px; color: var(--blue-2); font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+
+  /* Plans */
+  .plans { display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); perspective: 1200px; }
+  .pcard {
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+    padding: 16px 16px 20px; display: grid; gap: 14px; align-content: start; min-width: 0;
+    box-shadow: 0 22px 40px -22px rgba(10, 44, 96, 0.45);
+    transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+  }
+  .pcard:hover { box-shadow: 0 34px 60px -24px rgba(10, 44, 96, 0.55); }
+  .pcard.featured { border-color: var(--blue-2); box-shadow: 0 0 0 1px var(--blue-2) inset, 0 22px 40px -22px rgba(10, 44, 96, 0.5); }
+  .pcard-art {
+    border-radius: 12px; overflow: hidden; background: var(--paper);
+    box-shadow: 0 16px 26px -14px rgba(10, 44, 96, 0.45);
+  }
+  .pcard-art { padding: 0; }
+  .pnl { border-radius: 14px; overflow: hidden; border: 1px solid #dfe6f0; background: #fff; }
+  .pnl-head { padding: 14px; text-align: center; color: #fff; }
+  .pnl-head b { font-family: var(--display); font-size: 1.1rem; display: block; letter-spacing: 0.01em; }
+  .pnl-body { padding: 14px 14px 16px; background: #fff; }
+  .pnl-top { display: flex; gap: 10px; align-items: center; margin-bottom: 12px; }
+  .pnl-ico { width: 52px; height: 52px; border-radius: 12px; display: grid; place-items: center; background: #eef4ff; flex: none; }
+  .pnl-sub { font-family: var(--display); font-weight: 700; color: #0a2c60; font-size: 1rem; line-height: 1.2; }
+  .pnl ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+  .pnl li { display: flex; gap: 8px; align-items: center; font-size: 13px; color: #1b2b44; }
+  .pnl .ck { width: 16px; height: 16px; border-radius: 50%; background: #1d6fb8; display: grid; place-items: center; flex: none; }
+  .pcard-badge {
+    position: absolute; top: 28px; right: 28px;
+    background: var(--blue); color: #ffffff;
+    font-size: 12px; font-weight: 700; padding: 5px 11px; border-radius: 999px;
+  }
+  .pcard-title { font-size: 1.1rem; line-height: 1.25; }
+  .pcard-cat { font-size: 12px; color: var(--muted); margin-top: 3px; font-weight: 600; letter-spacing: .04em; }
+  .pcard-desc { color: var(--muted); font-size: 14px; }
+  .pill {
+    justify-self: start; background: var(--paper); color: var(--blue);
+    font-size: 13px; font-weight: 700; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line);
+  }
+  .pcard-meta { display: grid; gap: 6px; font-size: 13px; color: var(--muted); }
+  .pcard-meta strong { color: var(--ink); font-weight: 600; }
+  .pcard details { font-size: 13px; color: var(--muted); }
+  .pcard summary { cursor: pointer; color: var(--blue-2); font-weight: 600; }
+  .pcard details ul { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 4px; }
+  .price-row { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .price { font-family: var(--display); font-size: 2.3rem; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--blue); }
+  .price small { font-size: 14px; color: var(--muted); font-weight: 600; margin-left: 6px; }
+  .buy-row { display: flex; gap: 10px; align-items: center; }
+  .buy-row .btn { flex: 1; }
+  .qty { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; flex: none; background: var(--card); }
+  .qty button { background: transparent; color: var(--ink); border: 0; width: 36px; height: 42px; font: 500 18px/1 var(--body); cursor: pointer; }
+  .qty button:hover { background: var(--paper); }
+  .qty span { min-width: 30px; text-align: center; font-variant-numeric: tabular-nums; }
+  .plan-total { font-size: 13px; color: var(--muted); }
+  .fine { font-size: 13px; color: var(--muted); margin-top: 22px; }
+
+  /* Payment */
+  .pay { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); perspective: 1000px; }
+
+  .pay-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); flex-wrap: wrap; }
+  .pay-row:first-of-type { border-top: 0; padding-top: 4px; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; font-size: 15px; }
+
+  /* Reviews */
+  .reviews { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .review p { font-size: 15px; }
+  .review cite { font-style: normal; color: var(--muted); font-size: 13px; }
+  .stars { color: var(--blue-2); letter-spacing: 3px; font-size: 15px; }
+  #reviews[hidden] { display: none !important; }
+  .review-form { display: grid; gap: 14px; max-width: 620px; margin: 0 0 22px; }
+  .review-form label { display: grid; gap: 6px; font-size: 14px; color: var(--muted); }
+  .review-form input, .review-form select, .review-form textarea, .admin-row input {
+    font: 15px var(--body); color: var(--ink); background: var(--paper);
+    border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; width: 100%;
+  }
+  .review-form textarea { resize: vertical; }
+  .review-form .btn { justify-self: start; }
+
+  /* Admin */
+  .admin-panel { display: grid; gap: 16px; margin-top: 18px; max-width: 620px; }
+  .admin-panel h3 { margin-bottom: 4px; }
+  .admin-row { display: grid; grid-template-columns: 1fr 130px; gap: 12px; align-items: center; font-size: 14px; }
+
+  /* Map */
+  .map-grid { display: grid; gap: 28px; align-items: center; }
+  @media (min-width: 800px) { .map-grid { grid-template-columns: 1fr 1.2fr; } }
+  .map-card {
+    position: relative; max-width: 100%; aspect-ratio: 16 / 10; border-radius: 18px;
+    border: 1px solid var(--line); overflow: hidden;
+    background-color: #e9ebee;
+    background-image: url("world-map.png");
+    background-size: cover; background-position: center; background-repeat: no-repeat;
+    box-shadow: 0 30px 50px -24px rgba(10, 44, 96, 0.5);
+    transform-style: preserve-3d;
+    transition: transform .25s ease-out;
+  }
+  .pin {
+    position: absolute; left: 21%; top: 38%; width: 28px; height: 28px;
+    background: var(--blue); border-radius: 50% 50% 50% 0;
+    transform: translate(-50%, -50%) rotate(-45deg) translateZ(40px);
+    box-shadow: 0 0 0 12px rgba(29, 79, 156, 0.18);
+  }
+  .map-label {
+    position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 2;
+    background: var(--card); color: var(--blue); font-weight: 700; border: 0; padding: 7px 14px; border-radius: 999px;
+    box-shadow: 0 8px 20px rgba(10, 44, 96, 0.25); font-size: 13px; white-space: nowrap;
+  }
+
+  /* Stay / contact */
+  .stay { background: var(--card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); text-align: center; }
+  .stay .wrap { display: grid; gap: 22px; justify-items: center; }
+  .contact-list { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+
+  footer { padding-block: 32px; color: var(--muted); font-size: 13px; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+  .disclaimer { font-size: 12px; color: var(--muted); max-width: 760px; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%);
+    background: var(--blue); color: #ffffff; padding: 10px 16px; border-radius: 10px; font-weight: 600; font-size: 14px;
+    opacity: 0; pointer-events: none; transition: opacity .2s ease;
+  }
+  .toast.show { opacity: 1; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .hero-logo.tilt, .hero-chip-float { animation: none; }
+    .card, .pcard, .map-card { transition: none; }
+  }
+
+  /* Phone layout */
+  @media (max-width: 600px) {
+    section { padding-block: 52px; }
+    .hero { padding-block: 36px 48px; }
+    .hero-grid { min-height: 0; gap: 36px; }
+    .hero-stage { width: min(260px, 72vw); }
+    .hero-copy p.lead { font-size: 1rem; }
+    .hero-copy .cta-row .btn { flex: 1 1 100%; }
+    .section-head { margin-bottom: 24px; }
+    .plans { grid-template-columns: 1fr; }
+    .price { font-size: 1.9rem; }
+    .pay-row { flex-direction: column; align-items: flex-start; }
+    .pay-row .btn { align-self: stretch; }
+    .map-card { aspect-ratio: 4 / 3; }
+    .brand { font-size: 15px; }
+    .clock { display: none; }
+    h1 { font-size: 2rem; }
+    .hero-copy { gap: 16px; }
+    .review-form { max-width: 100%; }
+    .admin-row { grid-template-columns: 1fr 110px; }
+    .stay h2, #find-us h2 { font-size: 1.6rem; }
+    .qty button { width: 34px; }
+    .buy-row { flex-wrap: wrap; }
+    .buy-row .btn { flex: 1 1 100%; }
+    .chips .chip { font-size: 12px; padding: 7px 12px; }
+    .pay-row .mono { word-break: break-all; }
+    .nav .wrap { min-height: 58px; }
+    footer .wrap { flex-direction: column; }
+    .toast { white-space: nowrap; }
+  }
+</style>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="logo.png" alt="Edyon Technologies logo" width="40" height="40">Edyon Technologies</a>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#plans">Plans</a>
+      <a href="#payment">Payment</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="nav-tools">
+      <button class="icon-btn" id="search-toggle" type="button" aria-label="Search plans" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+      <span class="clock" aria-live="off"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6d4fd6" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="clock-date"></span><span class="dot">·</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6d4fd6" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="clock-time"></span></span>
+    </div>
+    <a class="btn btn-blue btn-small" href="#plans">Get a plan</a>
+  </div>
+  <div class="wrap nav-search-wrap">
+    <form class="nav-search" id="search-form" hidden><input id="search-input" type="search" placeholder="Search plans, e.g. Sales Navigator" aria-label="Search plans"></form>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="chips">
+        <span class="chip">LinkedIn Premium</span>
+        <span class="chip">Digital Growth</span>
+        <span class="chip light">Career</span>
+      </div>
+      <div class="visit-wrap" id="visit-wrap" hidden><span class="visit-dot"></span>Visits: <strong id="visit-num">loading…</strong></div>
+      <h1>Boost your career, grow your business &amp; <span style="color: var(--blue-2)">generate quality leads!</span></h1>
+      <p class="lead">Premium LinkedIn tools, Sales Navigator access, B2B lead generation and digital growth support, delivered instantly after payment.</p>
+      <p class="tagline">Stay with Edyon Tech.</p>
+      <div class="cta-row">
+        <a class="btn btn-blue" href="#plans">View plans</a>
+        <a class="btn btn-ghost" id="hero-wa" href="#contact">Chat on WhatsApp</a>
+      </div>
+    </div>
+    <div class="hero-stage">
+      <canvas id="logo3d" class="hero-logo tilt" hidden aria-hidden="true"></canvas>
+      <img class="hero-logo tilt" id="logo-img" src="logo.png" alt="Edyon Technologies badge" width="340" height="340">
+    </div>
+  </div>
+</header>
+
+<section id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">What we offer</span>
+      <h2>Four services, one partner.</h2>
+    </div>
+    <div class="services">
+      <article class="card">
+        <div class="icon-dot icon-img"><img src="linkedin.png" alt="LinkedIn logo" width="48" height="48"></div>
+        <h3>LinkedIn Premium</h3>
+        <p>Premium access for career growth, with more visibility and better search tools.</p>
+      </article>
+      <article class="card">
+        <div class="icon-dot icon-img"><img src="sales-nav.png" alt="LinkedIn Sales Navigator logo" width="48" height="48"></div>
+        <h3>LinkedIn Sales Navigator</h3>
+        <p>Advanced lead search, filters and InMail credits for sales teams and founders.</p>
+      </article>
+      <article class="card">
+        <div class="icon-dot">B2B</div>
+        <h3>B2B Lead Generation</h3>
+        <p>Targeted prospect lists and outreach support to fill your pipeline.</p>
+      </article>
+      <article class="card">
+        <div class="icon-dot">↗</div>
+        <h3>Digital Growth</h3>
+        <p>Practical support to grow your online presence and reach the right people.</p>
+      </article>
+    </div>
+    <p class="pillars">Engineering • Career • Digital Growth</p>
+  </div>
+</section>
+
+<section id="plans" style="background: #ebe8e0; border-block: 1px solid var(--line);">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Plans &amp; pricing</span>
+      <h2>Choose your plan.</h2>
+      <p class="muted">Instant delivery. Full-period warranty. Prices in USD.</p>
+    </div>
+    <div class="plans" id="plan-grid"></div>
+    <button class="btn btn-ghost btn-small" id="admin-toggle" type="button" hidden style="margin-top:22px;">Edit prices (admin)</button>
+    <div class="card admin-panel" id="admin-panel" hidden>
+      <div><h3>Admin: edit prices</h3><p class="muted" style="font-size:14px;">Changes appear on the page straight away. Only editors can save.</p></div>
+      <div id="admin-rows"></div>
+      <div class="cta-row"><button class="btn btn-blue btn-small" id="admin-save" type="button">Save prices</button><span class="muted" id="admin-status" role="status"></span></div>
+    </div>
+    <p class="fine">Edyon Technologies is an independent seller and is not affiliated with LinkedIn.</p>
+  </div>
+</section>
+
+<section id="payment">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Payment</span>
+      <h2>Pay your way.</h2>
+      <p class="muted">After payment, send your receipt on WhatsApp. Delivery is instant after confirmation.</p>
+    </div>
+    <div class="pay">
+      <div class="card">
+        <h3>Binance Pay</h3>
+        <div class="pay-row">
+          <span class="muted">Binance ID</span>
+          <span class="mono" id="binance-id"></span>
+          <button class="btn btn-ghost btn-small" data-copy="binance-id">Copy</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>bKash / Nagad</h3>
+        <div class="pay-row">
+          <span class="muted">Number</span>
+          <span class="mono" id="mobile-wallet"></span>
+          <button class="btn btn-ghost btn-small" data-copy="mobile-wallet">Copy</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews-section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Client reviews</span>
+      <h2>What our clients say.</h2>
+    </div>
+    <p class="muted" style="margin-bottom:22px;">Clients can leave a review below. Each person can update their own review.</p>
+    <form class="card review-form" id="review-form" hidden>
+      <label>Your name<input id="rv-name" maxlength="60" autocomplete="name"></label>
+      <label>Rating
+        <select id="rv-rating">
+          <option value="5">5 · Excellent</option>
+          <option value="4">4 · Good</option>
+          <option value="3">3 · Okay</option>
+          <option value="2">2 · Poor</option>
+          <option value="1">1 · Very poor</option>
+        </select>
+      </label>
+      <label>Your review<textarea id="rv-text" rows="4" maxlength="500"></textarea></label>
+      <button class="btn btn-blue" type="submit">Submit review</button>
+      <p class="muted" id="rv-status" role="status"></p>
+    </form>
+    <p class="muted" id="rv-off" hidden></p>
+    <div class="reviews" id="reviews"></div>
+  </div>
+</section>
+
+<section id="find-us">
+  <div class="wrap map-grid">
+    <div>
+      <span class="eyebrow">Headquarters</span>
+      <h2>Find us in Dallas.</h2>
+      <p class="muted" style="margin-top:10px;">Dallas, Texas, United States</p>
+      <div class="cta-row" style="margin-top:22px;">
+        <a class="btn btn-blue" href="https://www.google.com/maps/search/?api=1&amp;query=Dallas%2C+Texas%2C+United+States" target="_blank" rel="noopener">Open in Google Maps</a>
+      </div>
+    </div>
+    <div class="map-card" id="map-card" role="img" aria-label="Map pin for Dallas, Texas">
+      <span class="pin"></span>
+      <span class="map-label">Dallas, Texas</span>
+    </div>
+  </div>
+</section>
+
+<section class="stay" id="contact">
+  <div class="wrap">
+    <span class="eyebrow">Get in touch</span>
+    <h2>Stay with Edyon Tech.</h2>
+    <p class="muted">Questions, orders or support. Message us and we will reply quickly.</p>
+    <div class="contact-list">
+      <a class="btn btn-blue" id="contact-wa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn btn-ghost" href="https://www.facebook.com/edyontech" target="_blank" rel="noopener">Facebook</a>
+    </div>
+    <p class="muted" style="font-size:14px;">
+      WhatsApp / Phone: <span class="mono" id="phone-text"></span>
+      <button class="btn btn-ghost btn-small" data-copy="phone-text" style="margin-left:8px;">Copy</button>
+    </p>
+    <p class="muted" style="font-size:14px;">
+      Email: <span class="mono" id="email-text"></span>
+      <button class="btn btn-ghost btn-small" data-copy="email-text" style="margin-left:8px;">Copy</button>
+    </p>
+    <p class="muted" style="font-size:14px;">Headquarters: Dallas, Texas, United States</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Edyon Technologies. All rights reserved.</span>
+    <span>Headquarters: Dallas, Texas, United States</span>
+    <span>Empowering careers. Growing futures.</span>
+  </div>
+  <div class="wrap" style="margin-top:12px;">
+    <p class="disclaimer">Edyon Technologies is an independent seller and is not affiliated with, endorsed by or sponsored by LinkedIn Corporation</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ============ CONFIG: edit prices and details here ============ */
+const CONFIG = {
+  whatsapp: "8801671772608",           // digits only, country code included
+  phone: "+8801671772608",
+  email: "eamin.kuet@gmail.com",
+  binanceId: "941648028",
+  mobileWallet: "+8801531706078",
+  delivery: "Instant",
+  warranty: "Full period",
+  plans: [
+    { name: "LinkedIn Sales Navigator", image: "product-sales-nav.png", badge: "Popular", featured: true,
+      category: "LinkedIn Premium", duration: "1 month", price: 10,
+      description: "Advanced lead search and prospecting tools for sales teams.",
+      specs: ["Advanced Lead Search", "Powerful Prospect Filters", "Direct InMail Messaging", "Grow Your Sales Pipeline"] },
+    { name: "Career Plan Duo", image: "product-career.png",
+      category: "LinkedIn Premium", duration: "2 months", price: 6,
+      description: "Career plan for job seekers who want more recruiter visibility.",
+      specs: ["Stand Out to Recruiters", "Gain Job Insights", "Explore Career Opportunities", "Build a Stronger Profile"] },
+    { name: "Business Premium Duo", image: "product-business.png",
+      category: "LinkedIn Premium", duration: "2 months", price: 8,
+      description: "Business plan for professionals and small business leaders.",
+      specs: ["Access Business Insights", "Expand Your Network", "Build Your Brand", "Find New Customers"] },
+    { name: "Learning Premium", image: "product-learning.png",
+      category: "LinkedIn Premium", duration: "2 months", price: 5,
+      description: "Learning access for building new skills and earning certificates.",
+      specs: ["Expert-Led Courses", "Earn Certificates", "Develop In-Demand Skills", "Stay Ahead in Your Field"] }
+  ],
+  reviews: []  // add real reviews: { text: "...", name: "...", role: "..." }
+};
+/* =============================================================== */
+
+const $ = (id) => document.getElementById(id);
+const waLink = (msg) => `https://wa.me/${CONFIG.whatsapp}${msg ? "?text=" + encodeURIComponent(msg) : ""}`;
+
+// Fill contact and payment details
+$("binance-id").textContent = CONFIG.binanceId;
+$("mobile-wallet").textContent = CONFIG.mobileWallet;
+$("phone-text").textContent = CONFIG.phone;
+$("email-text").textContent = CONFIG.email;
+$("contact-wa").href = waLink("Hi Edyon, I want to know more about your plans.");
+$("hero-wa").href = waLink("Hi Edyon, I have a question.");
+
+// 3D tilt helper: rotates an element toward the pointer
+function tilt(el, strength, lift) {
+  el.addEventListener("pointermove", (e) => {
+    const r = el.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    el.style.transform = `perspective(900px) rotateX(${(-y * strength).toFixed(2)}deg) rotateY(${(x * strength * 1.3).toFixed(2)}deg) translateY(${lift || 0}px)`;
+  });
+  el.addEventListener("pointerleave", () => { el.style.transform = ""; });
+}
+
+// Plans (falls back to CONFIG for image and specs when the database entry lacks them)
+const PANELS = [
+  { head: "Sales Navigator", sub: "Find the Right Prospects", from: "#2a7bd0", to: "#0a2c60", icon: "compass" },
+  { head: "Career Premium", sub: "Advance Your Career", from: "#14a09a", to: "#0b5c63", icon: "briefcase" },
+  { head: "Business Premium", sub: "Grow Your Business", from: "#8a5ae0", to: "#3f2a8c", icon: "building" },
+  { head: "Learning", sub: "Learn New Skills", from: "#f59a2a", to: "#d9570f", icon: "screen" }
+];
+const ICONS = {
+  compass: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0a2c60" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z" fill="#0a2c60"/></svg>',
+  briefcase: '<svg width="30" height="30" viewBox="0 0 24 24" fill="#0a2c60"><path d="M9 4h6a1 1 0 0 1 1 1v2h4a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4V5a1 1 0 0 1 1-1zm1 3h4V6h-4z"/></svg>',
+  building: '<svg width="30" height="30" viewBox="0 0 24 24" fill="#0a2c60"><path d="M4 3h10v18H4zM15 9h5v12h-5z"/><path d="M6 6h2v2H6zm4 0h2v2h-2zM6 10h2v2H6zm4 0h2v2h-2zM6 14h2v2H6zm4 0h2v2h-2z" fill="#eef4ff"/></svg>',
+  screen: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0a2c60" stroke-width="1.8"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M10 8v5l4-2.5z" fill="#f59a2a" stroke="none"/><path d="M8 21h8"/></svg>'
+};
+const CHECK = '<svg width="10" height="10" viewBox="0 0 12 12"><path d="M2.5 6.2l2.2 2.2 4.8-4.8" stroke="#fff" stroke-width="1.8" fill="none"/></svg>';
+function makePanel(pan, specs) {
+  const wrap = document.createElement("div");
+  wrap.className = "pnl";
+  const head = document.createElement("div");
+  head.className = "pnl-head";
+  head.style.background = `linear-gradient(135deg, ${pan.from}, ${pan.to})`;
+  const h = document.createElement("b");
+  h.textContent = pan.head;
+  head.appendChild(h);
+  const body = document.createElement("div");
+  body.className = "pnl-body";
+  const top = document.createElement("div");
+  top.className = "pnl-top";
+  const ico = document.createElement("div");
+  ico.className = "pnl-ico";
+  ico.innerHTML = ICONS[pan.icon] || ICONS.compass;
+  const sub = document.createElement("div");
+  sub.className = "pnl-sub";
+  sub.textContent = pan.sub;
+  top.append(ico, sub);
+  const ul = document.createElement("ul");
+  specs.forEach((t) => {
+    const li = document.createElement("li");
+    const ck = document.createElement("span");
+    ck.className = "ck";
+    ck.innerHTML = CHECK;
+    const s = document.createElement("span");
+    s.textContent = t;
+    li.append(ck, s);
+    ul.appendChild(li);
+  });
+  body.append(top, ul);
+  wrap.append(head, body);
+  return wrap;
+}
+
+const grid = $("plan-grid");
+function renderPlans(plans) {
+  grid.textContent = "";
+  plans.forEach((p, i) => {
+    const base = CONFIG.plans[i] || {};
+    const image = p.image || base.image || null;
+    const specs = Array.isArray(p.specs) && p.specs.length ? p.specs : (base.specs || []);
+    const el = document.createElement("article");
+    el.className = "pcard" + (p.featured ? " featured" : "");
+    el.style.position = "relative";
+    el.innerHTML = `
+      ${p.badge ? '<span class="pcard-badge"></span>' : ""}
+      <div class="pcard-art"></div>
+      <div>
+        <h3 class="pcard-title"></h3>
+        <div class="pcard-cat"></div>
+      </div>
+      <p class="pcard-desc"></p>
+      <span class="pill"></span>
+      <div class="pcard-meta">
+        <span>Duration: <strong></strong></span>
+        <span>Delivery: <strong></strong></span>
+        <span>Warranty: <strong></strong></span>
+      </div>
+      <details><summary>What's included</summary><ul></ul></details>
+      <div class="price-row"><span class="price"></span></div>
+      <div class="plan-total"></div>
+      <div class="buy-row">
+        <div class="qty">
+          <button type="button" data-d="-1" aria-label="Decrease quantity">−</button>
+          <span aria-live="polite">1</span>
+          <button type="button" data-d="1" aria-label="Increase quantity">+</button>
+        </div>
+        <a class="btn btn-blue" target="_blank" rel="noopener">Order on WhatsApp</a>
+      </div>`;
+    el.querySelector(".pcard-art").appendChild(makePanel(PANELS[i] || PANELS[0], specs));
+    const badgeEl = el.querySelector(".pcard-badge");
+    if (badgeEl) badgeEl.textContent = p.badge;
+    el.querySelector(".pcard-title").textContent = p.name;
+    el.querySelector(".pcard-cat").textContent = p.category || "";
+    el.querySelector(".pcard-desc").textContent = p.description || "";
+    el.querySelector(".pill").textContent = p.duration;
+    const strongs = el.querySelectorAll(".pcard-meta strong");
+    strongs[0].textContent = p.duration;
+    strongs[1].textContent = CONFIG.delivery;
+    strongs[2].textContent = CONFIG.warranty;
+    const ul = el.querySelector("details ul");
+    specs.forEach((t) => { const li = document.createElement("li"); li.textContent = t; ul.appendChild(li); });
+
+    const priceEl = el.querySelector(".price");
+    const totalEl = el.querySelector(".plan-total");
+    const qtyEl = el.querySelector(".qty span");
+    const buy = el.querySelector(".buy-row .btn");
+    const unit = Number(p.price) || 0;
+    let qty = 1;
+    const update = () => {
+      const total = unit * qty;
+      priceEl.innerHTML = `$${total}<small>USD</small>`;
+      totalEl.textContent = qty > 1 ? `${qty} × $${unit}` : "";
+      qtyEl.textContent = qty;
+      buy.href = waLink(`Hi Edyon, I want to buy ${qty} x ${p.name} (${p.duration}) for $${total} USD.`);
+    };
+    el.querySelectorAll(".qty button").forEach((b) => {
+      b.addEventListener("click", () => {
+        qty = Math.min(10, Math.max(1, qty + Number(b.dataset.d)));
+        update();
+      });
+    });
+    update();
+    tilt(el, 5, -4);
+    grid.appendChild(el);
+  });
+}
+renderPlans(CONFIG.plans);
+
+// Reviews from CONFIG (static, used if any are added there)
+if (CONFIG.reviews.length) {
+  const box = $("reviews");
+  CONFIG.reviews.forEach((r) => {
+    const card = document.createElement("figure");
+    card.className = "card review";
+    card.style.margin = "0";
+    const q = document.createElement("p"); q.textContent = "“" + r.text + "”";
+    const c = document.createElement("cite"); c.textContent = r.name + (r.role ? " · " + r.role : "");
+    card.append(q, c);
+    box.appendChild(card);
+  });
+}
+
+// Copy buttons with fallback
+document.querySelectorAll("[data-copy]").forEach((btn) => {
+  btn.addEventListener("click", async () => {
+    const text = $(btn.dataset.copy).textContent.trim();
+    const toast = $("toast");
+    try {
+      await navigator.clipboard.writeText(text);
+      toast.textContent = "Copied";
+    } catch (e) {
+      const range = document.createRange();
+      range.selectNodeContents($(btn.dataset.copy));
+      const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+      toast.textContent = "Select and copy manually";
+    }
+    toast.classList.add("show");
+    clearTimeout(window.__t); window.__t = setTimeout(() => toast.classList.remove("show"), 1600);
+  });
+});
+
+// Plans: prices and details come from the shared database when it has them
+let currentPlans = CONFIG.plans.map((p, i) => ({ id: "plan-" + (i + 1), ...p }));
+(async function () {
+  const ok = window.claude && window.claude.use;
+  const db = ok ? await window.claude.use("db") : null;
+  if (!db) return;
+  const user = ok ? await window.claude.use("user") : null;
+  const plansColl = db.collection("plans");
+
+  plansColl.onSnapshot((snap) => {
+    const docs = snap.docs
+      .filter((d) => d.exists)
+      .map((d) => ({ id: d.id, ...d.data() }))
+      .sort((a, b) => (a.order || 0) - (b.order || 0));
+    if (docs.length) {
+      currentPlans = docs;
+      renderPlans(currentPlans);
+    }
+  }, () => {});
+
+  const canEdit = user ? await user.canEdit() : false;
+  if (!canEdit) return;
+
+  const toggle = $("admin-toggle");
+  const panel = $("admin-panel");
+  const status = $("admin-status");
+  toggle.hidden = false;
+
+  function buildAdminRows() {
+    const box = $("admin-rows");
+    box.textContent = "";
+    currentPlans.forEach((p) => {
+      const row = document.createElement("div");
+      row.className = "admin-row";
+      const label = document.createElement("span");
+      label.textContent = p.name;
+      const input = document.createElement("input");
+      input.type = "number";
+      input.min = "0";
+      input.step = "1";
+      input.value = p.price;
+      input.dataset.id = p.id;
+      row.append(label, input);
+      box.appendChild(row);
+    });
+  }
+
+  toggle.addEventListener("click", () => {
+    panel.hidden = !panel.hidden;
+    if (!panel.hidden) buildAdminRows();
+  });
+
+  $("admin-save").addEventListener("click", async () => {
+    const inputs = [...document.querySelectorAll("#admin-rows input")];
+    const updated = currentPlans.map((p) => {
+      const input = inputs.find((i) => i.dataset.id === p.id);
+      const price = input ? Math.max(0, Math.round(Number(input.value) || 0)) : p.price;
+      return { ...p, price };
+    });
+    status.textContent = "Saving…";
+    try {
+      await Promise.all(updated.map((p, i) => plansColl.doc(p.id).set({
+        order: i + 1,
+        name: p.name,
+        category: p.category || "LinkedIn Premium",
+        duration: p.duration,
+        price: p.price,
+        description: p.description || "",
+        specs: p.specs || (CONFIG.plans[i] && CONFIG.plans[i].specs) || [],
+        image: p.image || (CONFIG.plans[i] && CONFIG.plans[i].image) || null,
+        badge: p.badge || null,
+        featured: !!p.featured
+      })));
+      status.textContent = "Saved. The page is updated.";
+    } catch (e) {
+      status.textContent = "Could not save. Check that you have editor access.";
+    }
+  });
+})();
+
+// Client reviews: each signed-in client saves one review under their own id
+(async function () {
+  const list = $("reviews");
+  const form = $("review-form");
+  const off = $("rv-off");
+  const status = $("rv-status");
+  const ok = window.claude && window.claude.use;
+  const db = ok ? await window.claude.use("db") : null;
+  if (!db) {
+    off.textContent = "Reviews can be read and written when you are signed in to Claude.";
+    off.hidden = false;
+    return;
+  }
+  const user = ok ? await window.claude.use("user") : null;
+  const uid = user ? await user.id() : null;
+  form.hidden = false;
+  const reviews = db.collection("reviews");
+  reviews.onSnapshot((snap) => {
+    list.textContent = "";
+    snap.docs.forEach((d) => {
+      if (!d.exists) return;
+      const r = d.data() || {};
+      const card = document.createElement("figure");
+      card.className = "card review";
+      card.style.margin = "0";
+      const stars = document.createElement("div");
+      stars.className = "stars";
+      stars.textContent = "★".repeat(Math.max(1, Math.min(5, Number(r.rating) || 5)));
+      const q = document.createElement("p");
+      q.textContent = "“" + String(r.text || "") + "”";
+      const c = document.createElement("cite");
+      c.textContent = String(r.name || "Client");
+      card.append(stars, q, c);
+      list.appendChild(card);
+    });
+  }, () => { status.textContent = "Reviews are unavailable right now."; });
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!uid) { status.textContent = "Sign in to Claude to leave a review."; return; }
+    const name = $("rv-name").value.trim();
+    const text = $("rv-text").value.trim();
+    const rating = Number($("rv-rating").value);
+    if (!name || !text) { status.textContent = "Please add your name and your review."; return; }
+    status.textContent = "Saving…";
+    try {
+      await reviews.doc(uid).set({ name, rating, text, at: Date.now() });
+      status.textContent = "Thank you. Your review is saved.";
+      $("rv-text").value = "";
+    } catch (err) {
+      status.textContent = err && err.code === "invalid_argument"
+        ? "Your account can't leave a review on this page."
+        : "Could not save. Please try again.";
+    }
+  });
+})();
+
+// Real visit counter: each page load adds one record to a shared "visits" collection
+(async function () {
+  const wrap = $("visit-wrap");
+  const num = $("visit-num");
+  const db = window.claude && window.claude.use ? await window.claude.use("db") : null;
+  if (!db) return;
+  wrap.hidden = false;
+  let loaded = false;
+  const timer = setTimeout(() => { if (!loaded) num.textContent = "unavailable"; }, 10000);
+  const visits = db.collection("visits");
+  visits.onSnapshot((snap) => {
+    loaded = true;
+    clearTimeout(timer);
+    num.textContent = snap.size.toLocaleString("en-US");
+  }, () => {
+    clearTimeout(timer);
+    wrap.hidden = true;
+  });
+  try { await visits.add({ at: Date.now() }); } catch (e) { /* the existing count still shows */ }
+})();
+
+// Search plans: type a product name and press Enter to jump to the matching plan
+(function () {
+  const btn = $("search-toggle");
+  const form = $("search-form");
+  const input = $("search-input");
+  btn.addEventListener("click", () => {
+    form.hidden = !form.hidden;
+    btn.setAttribute("aria-expanded", String(!form.hidden));
+    if (!form.hidden) input.focus();
+  });
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const q = input.value.trim().toLowerCase();
+    if (!q) return;
+    const hit = [...document.querySelectorAll("#plan-grid .pcard")].find((c) => c.textContent.toLowerCase().includes(q));
+    if (hit) {
+      hit.scrollIntoView({ behavior: "smooth", block: "center" });
+    } else {
+      const toast = $("toast");
+      toast.textContent = "No plan found";
+      toast.classList.add("show");
+      clearTimeout(window.__t); window.__t = setTimeout(() => toast.classList.remove("show"), 1600);
+    }
+    input.value = "";
+  });
+})();
+
+// Live date and time in Dhaka time
+(function () {
+  const dateEl = $("clock-date");
+  const timeEl = $("clock-time");
+  const tick = () => {
+    const now = new Date();
+    const date = now.toLocaleDateString("en-GB", { timeZone: "Asia/Dhaka", weekday: "short", day: "2-digit", month: "short", year: "numeric" }).replace(/^(\w{3}) /, "$1, ");
+    const time = now.toLocaleTimeString("en-US", { timeZone: "Asia/Dhaka", hour: "numeric", minute: "2-digit" });
+    dateEl.textContent = date;
+    timeEl.textContent = time;
+  };
+  tick();
+  setInterval(tick, 30000);
+})();
+
+// 3D tilt for service cards, map card and payment cards
+document.querySelectorAll(".services .card, .pay .card").forEach((card) => tilt(card, 10, -4));
+tilt($("map-card"), 6, 0);
+tilt(document.querySelector(".brand img"), 22, -2);
+
+// Hero logo follows the pointer in 3D
+(function () {
+  const hero = $("top");
+  const logos = hero.querySelectorAll(".hero-logo.tilt");
+  hero.addEventListener("pointermove", (e) => {
+    const r = hero.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    logos.forEach((logo) => {
+      logo.style.transform = `rotateX(${(-y * 14).toFixed(1)}deg) rotateY(${(x * 18).toFixed(1)}deg)`;
+    });
+  });
+  hero.addEventListener("pointerleave", () => logos.forEach((l) => { l.style.transform = ""; }));
+})();
+
+// 3D logo: the Edyon badge as a spinning, tilting coin (falls back to the flat image)
+(function () {
+  const canvas = $("logo3d");
+  const img = $("logo-img");
+  if (typeof THREE === "undefined") return;
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true }); }
+  catch (e) { return; }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
+  camera.position.z = 6;
+
+  const coin = new THREE.Group();
+  scene.add(coin);
+
+  // Rim and edge give the badge thickness
+  const rim = new THREE.Mesh(
+    new THREE.TorusGeometry(1.5, 0.07, 24, 160),
+    new THREE.MeshBasicMaterial({ color: 0x0a2c60 })
+  );
+  const edge = new THREE.Mesh(
+    new THREE.CylinderGeometry(1.5, 1.5, 0.16, 160, 1, true),
+    new THREE.MeshBasicMaterial({ color: 0x1d4f9c, side: THREE.DoubleSide })
+  );
+  edge.rotation.x = Math.PI / 2;
+  coin.add(rim, edge);
+
+  function resize() {
+    const s = canvas.clientWidth || 320;
+    renderer.setSize(s, s, false);
+    camera.aspect = 1;
+    camera.updateProjectionMatrix();
+  }
+  resize();
+  window.addEventListener("resize", resize);
+
+  new THREE.TextureLoader().load("logo.png", (tex) => {
+    const geo = new THREE.CircleGeometry(1.5, 128);
+    const face = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tex, transparent: true, side: THREE.FrontSide }));
+    const back = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tex, transparent: true, side: THREE.BackSide }));
+    face.position.z = 0.09;
+    back.position.z = -0.09;
+    coin.add(face, back);
+    canvas.hidden = false;
+    img.hidden = true;
+    resize();
+  }, undefined, () => { /* keep the flat image */ });
+
+  let mx = 0, my = 0;
+  window.addEventListener("pointermove", (e) => {
+    mx = e.clientX / window.innerWidth - 0.5;
+    my = e.clientY / window.innerHeight - 0.5;
+  });
+
+  const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const clock = new THREE.Clock();
+
+  function frame() {
+    const t = clock.getElapsedTime();
+    coin.rotation.y += ((mx * 0.8 + Math.sin(t * 0.6) * 0.35) - coin.rotation.y) * 0.05;
+    coin.rotation.x += ((my * 0.5) - coin.rotation.x) * 0.05;
+    renderer.render(scene, camera);
+    if (!reduce) requestAnimationFrame(frame);
+  }
+  frame();
+})();
+
+// 3D hero background (falls back to the plain paper colour if WebGL or three.js is unavailable)
+(function () {
+  const canvas = $("scene");
+  if (typeof THREE === "undefined") { canvas.remove(); return; }
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true }); }
+  catch (e) { canvas.remove(); return; }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+  camera.position.z = 7;
+
+  const group = new THREE.Group();
+  scene.add(group);
+
+  const core = new THREE.Mesh(
+    new THREE.IcosahedronGeometry(1.5, 1),
+    new THREE.MeshBasicMaterial({ color: 0x1d4f9c, wireframe: true, transparent: true, opacity: 0.45 })
+  );
+  group.add(core);
+
+  const ring1 = new THREE.Mesh(
+    new THREE.TorusGeometry(2.6, 0.02, 16, 220),
+    new THREE.MeshBasicMaterial({ color: 0x0a2c60, transparent: true, opacity: 0.7 })
+  );
+  ring1.rotation.x = 1.1;
+  group.add(ring1);
+
+  const ring2 = new THREE.Mesh(
+    new THREE.TorusGeometry(3.2, 0.015, 16, 220),
+    new THREE.MeshBasicMaterial({ color: 0x9cc7ff, transparent: true, opacity: 0.8 })
+  );
+  ring2.rotation.set(0.4, 0.6, 0);
+  group.add(ring2);
+
+  const count = 900;
+  const pos = new Float32Array(count * 3);
+  for (let i = 0; i < count; i++) {
+    const r = 6 + Math.random() * 6;
+    const t = Math.random() * Math.PI * 2;
+    const p = Math.acos(2 * Math.random() - 1);
+    pos[i * 3] = r * Math.sin(p) * Math.cos(t);
+    pos[i * 3 + 1] = r * Math.sin(p) * Math.sin(t);
+    pos[i * 3 + 2] = r * Math.cos(p);
+  }
+  const pgeo = new THREE.BufferGeometry();
+  pgeo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+  const stars = new THREE.Points(pgeo, new THREE.PointsMaterial({ color: 0x0a2c60, size: 0.03, transparent: true, opacity: 0.5 }));
+  scene.add(stars);
+
+  function resize() {
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  }
+  resize();
+  window.addEventListener("resize", resize);
+
+  let mx = 0, my = 0;
+  window.addEventListener("pointermove", (e) => {
+    mx = (e.clientX / window.innerWidth - 0.5);
+    my = (e.clientY / window.innerHeight - 0.5);
+  });
+
+  const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const clock = new THREE.Clock();
+
+  function frame() {
+    const t = clock.getElapsedTime();
+    core.rotation.y = t * 0.25;
+    core.rotation.x = t * 0.1;
+    ring1.rotation.z = t * 0.2;
+    ring2.rotation.z = -t * 0.15;
+    stars.rotation.y = t * 0.02;
+    group.rotation.y += (mx * 0.6 - group.rotation.y) * 0.04;
+    group.rotation.x += (my * 0.4 - group.rotation.x) * 0.04;
+    renderer.render(scene, camera);
+    if (!reduce) requestAnimationFrame(frame);
+  }
+  frame();
+})();
+</script>
+
+</body></html>
